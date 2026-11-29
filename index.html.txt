@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUNARA Istanbul | Turkish Jewellery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold:#b58b50;
+  --dark:#252019;
+  --cream:#faf7f1;
+  --muted:#777;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:var(--cream);color:var(--dark)}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 7%;background:#fff;position:sticky;top:0;z-index:10;
+  box-shadow:0 2px 12px #0000000c
+}
+.logo{font:600 34px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold)}
+nav{display:flex;gap:27px}
+nav a{text-decoration:none;color:var(--dark);font-size:13px}
+nav a:hover{color:var(--gold)}
+.cart-btn{border:1px solid var(--gold);padding:10px 17px;background:white;cursor:pointer}
+.hero{
+  min-height:570px;display:flex;align-items:center;padding:70px 9%;
+  background:linear-gradient(90deg,#17130fe8,#17130f38),
+  url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1600') center/cover;
+  color:white
+}
+.hero-content{max-width:570px}
+.hero h1{font:600 clamp(48px,7vw,80px)/1.05 'Cormorant Garamond',serif;margin:15px 0}
+.hero p{line-height:1.9;color:#eee;font-size:14px}
+.eyebrow{letter-spacing:4px;color:var(--gold);font-size:12px}
+.btn{display:inline-block;background:var(--gold);color:white;border:0;padding:14px 28px;margin-top:25px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#94703d}
+.section{padding:75px 7%}
+.heading{text-align:center;margin-bottom:42px}
+.heading h2{font:600 44px 'Cormorant Garamond',serif}
+.heading p{color:var(--muted);font-size:13px;margin-top:8px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:65px}
+.category{height:250px;position:relative;overflow:hidden}
+.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.category:hover img{transform:scale(1.07)}
+.category span{position:absolute;bottom:0;left:0;width:100%;padding:18px;text-align:center;background:#211a15b9;color:white;font:25px 'Cormorant Garamond',serif}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.product{background:white;padding-bottom:20px;text-align:center;box-shadow:0 4px 18px #00000009}
+.product img{width:100%;height:245px;object-fit:cover}
+.product h3{font:600 23px 'Cormorant Garamond',serif;margin:13px 0 5px}
+.price{color:var(--gold);font-weight:600}
+.product button{margin-top:12px;padding:10px 20px;background:var(--dark);color:white;border:0;cursor:pointer}
+.product button:hover{background:var(--gold)}
+.banner{background:#30251d;color:white;text-align:center;padding:65px 20px}
+.banner h2{font:45px 'Cormorant Garamond',serif}
+.banner p{color:#ddd;font-size:13px;margin-top:10px}
+footer{background:#1c1915;color:#ddd;padding:40px 7%;text-align:center;font-size:12px}
+footer .logo{margin-bottom:15px}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:20;overflow:auto}
+.panel{background:white;width:min(650px,94%);margin:35px auto;padding:28px;position:relative}
+.close{float:right;border:0;background:none;font-size:25px;cursor:pointer}
+.panel h2{font:36px 'Cormorant Garamond',serif;margin-bottom:20px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #eee;font-size:13px}
+.cart-item button{border:0;background:none;color:#b44;cursor:pointer}
+.total{display:flex;justify-content:space-between;padding:15px 0;font-weight:600}
+form label{display:block;font-size:12px;margin:13px 0 5px}
+form input,form textarea,form select{
+ width:100%;padding:12px;border:1px solid #ddd;font-family:inherit;
+ background:white;outline:none
+}
+form input:focus,form textarea:focus,form select:focus{border-color:var(--gold)}
+form textarea{resize:vertical;min-height:80px}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.notice{font-size:12px;color:var(--muted);line-height:1.7;margin:12px 0}
+.success{text-align:center;padding:30px 5px}
+.success h2{color:#688b60}
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ nav{gap:12px}
+ .categories{gap:10px}
+}
+@media(max-width:550px){
+ header{padding:15px 4%;flex-wrap:wrap;gap:12px}
+ .logo{font-size:27px}
+ nav{order:3;width:100%;justify-content:center;gap:18px}
+ nav a{font-size:11px}
+ .hero{min-height:480px;padding:50px 7%}
+ .section{padding:50px 5%}
+ .categories{grid-template-columns:1fr}
+ .category{height:220px}
+ .products{gap:12px}
+ .product img{height:175px}
+ .product h3{font-size:19px}
+ .checkout-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .heading h2{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LUNARA</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#collections">Collections</a>
+    <a href="#products">Shop</a>
+    <a href="#about">About</a>
+  </nav>
+  <button class="cart-btn" onclick="openCart()">Bag (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <span class="eyebrow">THE ART OF TURKISH ELEGANCE</span>
+  <h1>Jewellery That Tells Your Story.</h1>
+  <p>Discover the beauty of Turkish-inspired jewellery. Timeless designs, delicate details and affordable luxury for every special moment.</p>
+  <a href="#products"><button class="btn">EXPLORE COLLECTION</button></a>
+ </div>
+</section>
+
+<section class="section" id="collections">
+ <div class="heading">
+  <span class="eyebrow">DISCOVER OUR WORLD</span>
+  <h2>Our Collections</h2>
+  <p>Inspired by Istanbul, designed for you.</p>
+ </div>
+ <div class="categories">
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600" alt="Necklaces">
+   <span>Elegant Necklaces</span>
+  </div>
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="Rings">
+   <span>Luxury Rings</span>
+  </div>
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600" alt="Earrings">
+   <span>Beautiful Earrings</span>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="products">
+ <div class="heading">
+  <span class="eyebrow">HANDPICKED FOR YOU</span>
+  <h2>Our Best Sellers</h2>
+  <p>Affordable elegance, made to shine.</p>
+ </div>
+ <div class="products" id="productList"></div>
+</section>
+
+<section class="banner" id="about">
+ <span class="eyebrow">LUNARA ISTANBUL</span>
+ <h2>Elegance Is Always In Style</h2>
+ <p>Beautiful jewellery. Beautiful moments. Beautiful you.</p>
+ <a href="#products"><button class="btn">SHOP NOW</button></a>
+</section>
+
+<footer>
+ <div class="logo">LUNARA</div>
+ <p>Turkish-inspired jewellery for every occasion.</p>
+ <p style="margin-top:12px">Customer Care | Shipping | Returns | Privacy Policy</p>
+ <p style="margin-top:20px">© 2026 LUNARA Istanbul. All rights reserved.</p>
+</footer>
+
+<!-- SHOPPING CART -->
+<div class="overlay" id="cartOverlay">
+ <div class="panel">
+  <button class="close" onclick="closeCart()">×</button>
+  <h2>Your Shopping Bag</h2>
+  <div id="cartItems"></div>
+  <div class="total"><span>Subtotal</span><span id="subtotal">Rs. 0</span></div>
+  <button class="btn" style="width:100%" onclick="goCheckout()">PROCEED TO CHECKOUT</button>
+ </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="overlay" id="checkoutOverlay">
+ <div class="panel">
+  <button class="close" onclick="closeCheckout()">×</button>
+  <div id="checkoutContent">
+   <h2>Secure Checkout</h2>
+   <div id="checkoutSummary" class="notice"></div>
+   <form id="checkoutForm">
+    <h3>01. Customer Details</h3>
+    <div class="checkout-grid">
+     <div>
+      <label>Full Name *</label>
+      <input name="name" required placeholder="Your full name">
+     </div>
+     <div>
+      <label>Phone Number *</label>
+      <input name="phone" required type="tel" placeholder="03XXXXXXXXX">
+     </div>
+     <div class="full">
+      <label>Email Address *</label>
+      <input name="email" required type="email" placeholder="you@example.com">
+     </div>
+    </div>
+
+    <h3 style="margin-top:24px">02. Delivery Address</h3>
+    <div class="checkout-grid">
+     <div class="full">
+      <label>Street / House Address *</label>
+      <textarea name="address" required placeholder="House number, street, area"></textarea>
+     </div>
+     <div>
+      <label>City *</label>
+      <input name="city" required placeholder="e.g. Islamabad">
+     </div>
+     <div>
+      <label>Postal Code</label>
+      <input name="postal" placeholder="Postal code">
+     </div>
+     <div class="full">
+      <label>Delivery Instructions</label>
+      <input name="instructions" placeholder="Optional instructions">
+     </div>
+    </div>
+
+    <h3 style="margin-top:24px">03. Delivery Method</h3>
+    <label>Choose Delivery</label>
+    <select name="delivery" id="delivery" onchange="updateTotal()">
+     <option value="250">Standard Delivery (3–5 days) - Rs. 250</option>
+     <option value="450">Express Delivery (1–2 days) - Rs. 450</option>
+     <option value="0">Free Delivery (Orders above Rs. 5,000) - Rs. 0</option>
+    </select>
+
+    <h3 style="margin-top:24px">04. Payment Method</h3>
+    <label>Choose Payment</label>
+    <select name="payment" required>
+     <option value="Cash on Delivery">Cash on Delivery</option>
+     <option value="Bank Transfer">Bank Transfer</option>
+     <option value="Online Payment">Online Payment (Payment gateway required)</option>
+    </select>
+
+    <div class="notice">
+     By placing your order, you agree to our delivery and return policies.
+     Bank transfer and online payments require verified payment processing
+     before an order is considered paid.
+    </div>
+
+    <div class="total"><span>Products</span><span id="finalSubtotal"></span></div>
+    <div class="total"><span>Delivery</span><span id="shippingCost"></span></div>
+    <div class="total"><span>Total Payable</span><span id="finalTotal"></span></div>
+
+    <button type="submit" class="btn" style="width:100%">PLACE MY ORDER</button>
+   </form>
+  </div>
+ </div>
+</div>
+
+<!-- ORDER CONFIRMATION -->
+<div class="overlay" id="successOverlay">
+ <div class="panel">
+  <div class="success">
+   <div style="font-size:55px">✓</div>
+   <h2>Thank You For Your Order!</h2>
+   <p id="orderDetails" class="notice"></p>
+   <button class="btn" onclick="finishOrder()">CONTINUE SHOPPING</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const products = [
+ {id:1,name:"Ottoman Pearl Necklace",price:2499,img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"},
+ {id:2,name:"Golden Heritage Ring",price:1799,img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600"},
+ {id:3,name:"Istanbul Drop Earrings",price:2199,img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"},
+ {id:4,name:"Sultan Gold Bracelet",price:1999,img:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600"},
+ {id:5,name:"Anatolian Charm Necklace",price:2899,img:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"},
+ {id:6,name:"Moonlight Silver Ring",price:1499,img:"https://images.unsplash.com/photo-1603561596112-db1d9d0e8d5e?w=600"},
+ {id:7,name:"Royal Pearl Earrings",price:1899,img:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600"},
+ {id:8,name:"Classic Gold Pendant",price:2399,img:"https://images.unsplash.com/photo-1599459183200-59c7687a0270?w=600"}
+];
+
+let cart = [];
+
+const money = n => "Rs. " + n.toLocaleString("en-PK");
+
+function renderProducts(){
+ document.getElementById("productList").innerHTML = products.map(p=>`
+  <div class="product">
+   <img src="${p.img}" alt="${p.name}" loading="lazy">
+   <h3>${p.name}</h3>
+   <div class="price">${money(p.price)}</div>
+   <button onclick="addToCart(${p.id})">ADD TO BAG</button>
+  </div>`).join("");
+}
+
+function addToCart(id){
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({...products.find(x=>x.id===id),qty:1});
+ updateCart();
+ alert("Product added to your shopping bag!");
+}
+
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((a,b)=>a+b.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?
+ cart.map(p=>`
+  <div class="cart-item">
+   <div><strong>${p.name}</strong><br>${money(p.price)} × ${p.qty}</div>
+   <div>
+    <button onclick="changeQty(${p.id},-1)">−</button>
+    ${p.qty}
+    <button onclick="changeQty(${p.id},1)">+</button>
+    <button onclick="removeItem(${p.id})">Remove</button>
+   </div>
+  </div>`).join(""):"Your shopping bag is empty.";
+ document.getElementById("subtotal").textContent=money(getSubtotal());
+}
+
+function getSubtotal(){
+ return cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+}
+
+function changeQty(id,n){
+ let p=cart.find(x=>x.id===id);
+ if(p){p.qty+=n;if(p.qty<=0)removeItem(id);}
+ updateCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ updateCart();
+}
+
+function openCart(){
+ document.getElementById("cartOverlay").style.display="block";
+}
+function closeCart(){
+ document.getElementById("cartOverlay").style.display="none";
+}
+function closeCheckout(){
+ document.getElementById("checkoutOverlay").style.display="none";
+}
+
+function goCheckout(){
+ if(!cart.length){alert("Please add a product first.");return;}
+ closeCart();
+ document.getElementById("checkoutOverlay").style.display="block";
+ document.getElementById("checkoutSummary").textContent=
+ "Your selected products: "+cart.map(p=>p.name+" × "+p.qty).join(", ");
+ updateTotal();
+}
+
+function updateTotal(){
+ let subtotal=getSubtotal();
+ let delivery=Number(document.getElementById("delivery").value);
+ if(subtotal>=5000)delivery=0;
+ document.getElementById("finalSubtotal").textContent=money(subtotal);
+ document.getElementById("shippingCost").textContent=money(delivery);
+ document.getElementById("finalTotal").textContent=money(subtotal+delivery);
+}
+
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!cart.length)return;
+
+ const data=new FormData(this);
+ const subtotal=getSubtotal();
+ let delivery=Number(data.get("delivery"));
+ if(subtotal>=5000)delivery=0;
+ const total=subtotal+delivery;
+ const orderId="LUN-"+Date.now().toString().slice(-8);
+
+ document.getElementById("orderDetails").innerHTML=`
+  <strong>Order Number: ${orderId}</strong><br><br>
+  Customer: ${data.get("name")}<br>
+  Phone: ${data.get("phone")}<br>
+  Address: ${data.get("address")}, ${data.get("city")}<br>
+  Delivery: ${data.get("delivery")==="450"?"Express":"Standard / Free"}<br>
+  Payment: ${data.get("payment")}<br><br>
+  <strong>Total: ${money(total)}</strong><br><br>
+  Your order has been created in this demo.
+  Connect a real order management service to send it to your store.
+ `;
+ closeCheckout();
+ document.getElementById("successOverlay").style.display="block";
+ cart=[];
+ updateCart();
+ this.reset();
+});
+
+function finishOrder(){
+ document.getElementById("successOverlay").style.display="none";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
